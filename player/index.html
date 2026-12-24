@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GTA VI • Radio Live</title><link rel=stylesheet href="style.css">
-<style>@media(max-width:600px){#welcome{padding-top:15svh}#welcome label{display:block;max-width:270px;margin:14px auto}#welcome label:has(#tracks){background:#65ffe3}#welcome strong{font-size:15vw}#welcome p{line-height:1.45}}</style><aside id=welcome>
+<style>@media(max-width:600px){#welcome{padding-top:9svh}#welcome label{display:block;max-width:270px;margin:14px auto}#welcome label:has(#pack){background:#65ffe3}#welcome strong{font-size:15vw}#welcome p{line-height:1.45}}</style><aside id=welcome>
 <div class=label>GTA VI</div><strong>Radio Live</strong>
-<p>Choose music from your device. Your files stay on this device.</p><button id="cloud">Load GitHub library</button>
+<p><b>24 stations</b><br>Choose Leonida.radio once to save your stations on this phone.</p><label style="background:#65ffe3;display:block;max-width:270px;margin:16px auto">Import radio library<input type=file id=pack></label><button id="cloud">Load GitHub library</button>
 <label>Choose folder<input type=file webkitdirectory multiple id=pick></label>
 <label>Choose tracks<input type=file accept="audio/*" multiple id=tracks></label>
 <p id=hint>Checking for stations…</p>
@@ -20,4 +20,4 @@
 <div class=seek><span id=time>0:00</span><input id=seek aria-label=Seek type=range min=0 max=1000 value=0><span id=end>0:00</span></div>
 </footer></main>
 <dialog><div class=head><h2></h2><button id=close aria-label=Close>✕</button></div><div id=list></div></dialog>
-<script type=module src="app.js"></script></html>
+<script type=module src="app.js?v=24"></script></html>
