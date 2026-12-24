@@ -16,18 +16,21 @@ const stations=await new Promise(resolve=>{
     if(data.cue)data.cue=localPath(data.cue)
     data.stations=data.stations.filter(s=>s.tracks?.length).map(s=>({...s,named:true,id:s.id||s.name,logo:s.logo?localPath(s.logo):null,tracks:s.tracks.map(t=>({...t,file:localPath(t.file),title:t.title||t.kind||t.file.split('/').pop(),artist:t.artist||'',break:['Advert','DJ banter','Station ident'].includes(t.kind)}))}))
    }
+   if($('pack')?.disabled)return
    if(!data.stations.length){
-    if($('hint'))$('hint').textContent='No online stations yet. Choose tracks to play from this device.'
+    if($('hint'))$('hint').textContent='Your library stays on this device. Keep this tab open during import.'
     if($('cloud'))$('cloud').style.display='none'
     return
    }
-   if(!$('welcome'))return
+   if(!$('welcome')||$('pack')?.disabled)return
    if(data.cue)window.cue=data.cue
    $('welcome').remove();resolve(data.stations)
   }catch(e){if($('hint'))$('hint').textContent=e.message+' You can still play files from this device.'}
  }
  $('cloud').onclick=connect
- connect()
+ if($('pack')){
+  import('./device.js').then(m=>m.setup(resolve,connect)).catch(()=>connect())
+ }else connect()
  function build(e){
   const library=new Map()
   for(const f of e.target.files){
