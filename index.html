@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GTA VI • Radio Live</title><link rel=stylesheet href="./player/style.css">
+<style>@media(max-width:600px){#welcome{padding-top:15svh}#welcome label{display:block;max-width:270px;margin:14px auto}#welcome label:has(#tracks){background:#65ffe3}#welcome strong{font-size:15vw}#welcome p{line-height:1.45}}</style><aside id=welcome>
+<div class=label>GTA VI</div><strong>Radio Live</strong>
+<p>Choose music from your device. Your files stay on this device.</p><button id="cloud">Load GitHub library</button>
+<label>Choose folder<input type=file webkitdirectory multiple id=pick></label>
+<label>Choose tracks<input type=file accept="audio/*" multiple id=tracks></label>
+<p id=hint>Checking for stations…</p>
+<details><summary>How Radio Mode works</summary><p>Inside each station folder, put songs in the main folder and extras in folders named DJ, Idents and Ads. Add a short tune.wav at the library root for the switch sound.</p></details>
+</aside><div id=art></div>
+<header><button id=tuner>☷ &nbsp; Stations</button><span id=status role=status>Standby</span><button id=queue>Tracklist</button><button id=full title="Fullscreen (F)">⛶</button></header>
+<img id=badge hidden alt=""><h1>Radio Live</h1>
+<main>
+<section><button id=back aria-label="Previous station">❮</button><button id=name>Choose music</button><button id=forward aria-label="Next station">❯</button></section>
+<nav></nav>
+<footer>
+<div id=credit><b id=song></b><div id=artist></div></div>
+<div class=deck><button id=mix title="Shuffle" aria-label=Shuffle>⤨</button><button id=prev title="Previous track">❙◀</button><button id=play aria-label=Play>▶</button><button id=next title="Next track">▶❙</button><button id=mode>Playlist</button></div>
+<div class=volume><button id=mute>Vol</button><input id=vol aria-label=Volume type=range min=0 max=1 step=.01></div>
+<div class=seek><span id=time>0:00</span><input id=seek aria-label=Seek type=range min=0 max=1000 value=0><span id=end>0:00</span></div>
+</footer></main>
+<dialog><div class=head><h2></h2><button id=close aria-label=Close>✕</button></div><div id=list></div></dialog>
+<script type=module src="./player/app.js"></script></html>
