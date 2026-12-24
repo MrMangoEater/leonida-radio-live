@@ -2,10 +2,25 @@ const $=id=>document.getElementById(id), dialog=document.querySelector('dialog')
 const stations=await new Promise(resolve=>{
  async function connect(){
   try{
-   const r=await fetch('/library.json')
-   if(!r.ok)throw Error(r.status===503?'Private GitHub access needs setup.':'Could not load the private library.')
+   const pages=location.hostname.endsWith('.github.io')
+   const base=new URL(pages?'../':'./',import.meta.url)
+   const r=await fetch(new URL('library.json',base),{cache:'no-cache'})
+   if(!r.ok)throw Error(r.status===503?'Private GitHub access needs setup.':'Could not load the library.')
    const data=await r.json()
-   if(!data.stations.length)throw Error('The GitHub library is empty.')
+   if(pages){
+    const localPath=path=>{
+     const u=new URL(path,base)
+     if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname+'media/'))throw Error('Invalid library path.')
+     return u.href
+    }
+    if(data.cue)data.cue=localPath(data.cue)
+    data.stations=data.stations.filter(s=>s.tracks?.length).map(s=>({...s,named:true,id:s.id||s.name,logo:s.logo?localPath(s.logo):null,tracks:s.tracks.map(t=>({...t,file:localPath(t.file),title:t.title||t.kind||t.file.split('/').pop(),artist:t.artist||'',break:['Advert','DJ banter','Station ident'].includes(t.kind)}))}))
+   }
+   if(!data.stations.length){
+    if($('hint'))$('hint').textContent='No online stations yet. Choose tracks to play from this device.'
+    if($('cloud'))$('cloud').style.display='none'
+    return
+   }
    if(!$('welcome'))return
    if(data.cue)window.cue=data.cue
    $('welcome').remove();resolve(data.stations)
